@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e769a84d6a7c5499a206933508c8587bc6a6113760d250892dbc9d678ed49dbd",
-      "source": {
-        "revision": "342f060376f1a33392035ebd0bcc11f737f5f2ae",
-        "path": "README.md",
-        "sha256": "9f47922df39db48b521bb936736c02d64f7bb2f9afaea6e6b96315c18e75fbbe",
-        "authors": [
-          "Arjun Pemmasani"
-        ],
-        "locator": "Section 8, second question in the final paragraph, lines 281–282. Context at lines 269–283 and definitions in Section 2, lines 80–92.",
-        "prior_credit": "Arjun Pemmasani posed the question in the fixed preliminary note. Table 1 reports excess at most one in the tabulated grids of smaller dimension at least four. The two values of 13 are preregistered predictions. The fixed note leaves the general question open."
-      },
       "reading": {
         "en": {
           "statement": "Can the maximum size $B(n,m)$ of a valid blackout on an $n\\times m$ point grid exceed $n+m-1$ by more than $1$ for any integers $n,m$ with $\\min(n,m)\\ge 4$? Equivalently, do there exist such $n,m$ and a valid set $S$ with $|S|>n+m$? The paper preregistered $B(5,8)=13$ and $B(6,7)=13$ as predictions for its next tests.",
@@ -35,7 +23,43 @@
           "title": "矩形遮黑数的超额能否大于 1？",
           "value": "肯定回答要求在指定范围内找到一个网格和一个有效遮黑集，使被遮黑的点数严格超过行数与列数之和。否定回答要求证明，在指定范围内的每个网格中，任何有效遮黑集的点数都至多等于行数与列数之和。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "4×4、4×5 和 5×4 都在题域。源表的 B(4,4)=7 和 B(4,5)=8 为这些边界尺寸提供计算背景。可见集可以为空，两个不同矩形同时全遮黑会违反单射。大小恰为 n+m 只给超额 1。",
+        "correspondence": {
+          "conclusion": "肯定回答是存在一对合格尺寸和一个有效遮黑集，使基数至少为 n+m+1。否定回答是每对合格尺寸的每个有效遮黑集的基数都至多为 n+m。",
+          "correspondence": "给坐标各减一便得到 Fin m × Fin n。四点基数、以 a 为公共端点的整数向量点积为零、以及 a+d=b+c 的两个坐标等式，恰给出所有矩形角点集。Finset 差表示可见角点，两个任意矩形可见角点相等时必须有同一角点集。有限最值可达，因此 B(n,m)>n+m 等价于存在有效 S 满足 n+m<S.card。",
+          "definitions": "第 2 节以列、行为坐标顺序，以四个格点角确定每个非退化矩形。给定遮黑集 S，可见角点是 C(R) 去掉 S 后的集合。有效性要求此映射在所有矩形上单射，空集可作其值。B(n,m) 是有效遮黑集的最大基数。 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L80-L92",
+          "hypotheses": "行数 n 和列数 m 均至少为 4。S 是该点阵的一个固定子集。矩形须有四个互异的格点角。所有满足条件的矩形都参与同一遮黑集的单射性检验。",
+          "reviewer": "site-review-B193YYkWs5Y4H-5XS5zEjs5-kdu0o1lmEVGBbe_QC1o",
+          "scope": "第 8 节把 Excess-1 精确公式列作相邻猜想，末段另列三问，冻结题只取其中第二问。4×4 与 4×5 是精确公式里的基准例外，仍在本问尺寸域中。第 6 节表 1 是固定尺寸的计算，末段另登记 5×8 和 6×7 的预测。初稿把更早的遮黑极值问题归于 P. Kagey，此处的超额问题归于该初稿作者 Arjun Pemmasani。 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L17-L24 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L40-L47 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L183-L223 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L269-L283 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L289-L291",
+          "source_statement": "Arjun Pemmasani 在《Blackouts Preserving Rectangle Identifiability on Grid Points》初稿第 8 节末段第二问询问偏离基准 n+m−1 的超额是否曾超过 1。原问位于固定原稿第 281–282 行，紧接讨论最小维度至少为 4 的段落。 https://github.com/apemm/Kagey-Problems/blob/b9567e4dc1c7cf1e5034569571a9479b1b83dc57/kagey-problems/problem001/paper/main.tex#L269-L283"
+        },
+        "dependencies": "Target 导入 Mathlib，使用 Fin、Finset、集合差和基数、整数运算及自然数次序。矩形对应依赖平移不改变差向量、非零正交边以及平行四边形闭合，最大值对应依赖有限点阵和空遮黑的有效性。 https://github.com/lean4human/L4H-20261215-012755-251E-RectangleBlackoutExcessOverOne/blob/342f060376f1a33392035ebd0bcc11f737f5f2ae/lean/targets/proposition/Target.lean#L1-L39",
+        "domains": "n、m 取所有至少为 4 的自然数，对应原问同范围的整数，无上界或大小顺序限制。Fin m × Fin n 表示列、行，坐标差在整数中计算。遮黑集、矩形角点及可见集都属于有限点阵的子集。",
+        "evidence": {
+          "audit_sha256": "7bc87830302112ff7c4598c2e941f76e69b46a0019da1c4776ac0dab0536e138",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ebe20b625f4065fa3632a699dd84f5bee1a961e8158c5c3b2b811dfbeb8c2c04"
+        },
+        "nonvacuity": "4×4 点阵含单位正方形及倾斜矩形，∅ 遮黑使所有角点可见并满足单射，所以 B(4,4) 的取最大集合非空。该点阵有 16 个点，严格门槛从 9 起，容量允许这种基数，见证仍须通过有效性条件。",
+        "preparer": "site-publication-342f060376f1a33392035ebd0bcc11f737f5f2ae",
+        "reviewer": "site-review-B193YYkWs5Y4H-5XS5zEjs5-kdu0o1lmEVGBbe_QC1o",
+        "source_sha256": "9f47922df39db48b521bb936736c02d64f7bb2f9afaea6e6b96315c18e75fbbe",
+        "target_digest": "e769a84d6a7c5499a206933508c8587bc6a6113760d250892dbc9d678ed49dbd"
+      },
+      "source": {
+        "authors": [
+          "Arjun Pemmasani"
+        ],
+        "locator": "Section 8, second question in the final paragraph, lines 281–282. Context at lines 269–283 and definitions in Section 2, lines 80–92.",
+        "path": "README.md",
+        "prior_credit": "Arjun Pemmasani posed the question in the fixed preliminary note. Table 1 reports excess at most one in the tabulated grids of smaller dimension at least four. The two values of 13 are preregistered predictions. The fixed note leaves the general question open.",
+        "revision": "342f060376f1a33392035ebd0bcc11f737f5f2ae",
+        "sha256": "9f47922df39db48b521bb936736c02d64f7bb2f9afaea6e6b96315c18e75fbbe"
+      },
+      "state": "ready",
+      "target_digest": "e769a84d6a7c5499a206933508c8587bc6a6113760d250892dbc9d678ed49dbd"
     }
   }
 }

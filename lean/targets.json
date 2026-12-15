@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-012755-251E-RectangleBlackoutExcessOverOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e769a84d6a7c5499a206933508c8587bc6a6113760d250892dbc9d678ed49dbd",
+      "source": {
+        "revision": "342f060376f1a33392035ebd0bcc11f737f5f2ae",
+        "path": "README.md",
+        "sha256": "9f47922df39db48b521bb936736c02d64f7bb2f9afaea6e6b96315c18e75fbbe",
+        "authors": [
+          "Arjun Pemmasani"
+        ],
+        "locator": "Section 8, second question in the final paragraph, lines 281–282. Context at lines 269–283 and definitions in Section 2, lines 80–92.",
+        "prior_credit": "Arjun Pemmasani posed the question in the fixed preliminary note. Table 1 reports excess at most one in the tabulated grids of smaller dimension at least four. The two values of 13 are preregistered predictions. The fixed note leaves the general question open."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can the maximum size $B(n,m)$ of a valid blackout on an $n\\times m$ point grid exceed $n+m-1$ by more than $1$ for any integers $n,m$ with $\\min(n,m)\\ge 4$? Equivalently, do there exist such $n,m$ and a valid set $S$ with $|S|>n+m$? The paper preregistered $B(5,8)=13$ and $B(6,7)=13$ as predictions for its next tests.",
+          "title": "Can the rectangle blackout excess exceed one?",
+          "value": "An affirmative answer requires a grid in the stated range and a valid blackout set containing strictly more points than the sum of the row and column counts. A negative answer requires proving that on every grid in the stated range, every valid blackout set contains at most as many points as the sum of that grid’s row and column counts."
+        },
+        "zh": {
+          "statement": "是否存在满足 $\\min(n,m)\\ge4$ 的整数 $n,m$，使 $n\\times m$ 点阵上有效遮黑集的最大大小 $B(n,m)$ 与基准 $n+m-1$ 之差严格大于 $1$？等价地，是否存在这样的 $n,m$ 及一个有效遮黑集 $S$，使 $|S|>n+m$？原文预先登记了接下来要检验的两个预测 $B(5,8)=13$ 和 $B(6,7)=13$。",
+          "title": "矩形遮黑数的超额能否大于 1？",
+          "value": "肯定回答要求在指定范围内找到一个网格和一个有效遮黑集，使被遮黑的点数严格超过行数与列数之和。否定回答要求证明，在指定范围内的每个网格中，任何有效遮黑集的点数都至多等于行数与列数之和。"
+        }
+      }
+    }
+  }
 }
